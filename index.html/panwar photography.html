@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panwar Photography - Professional Portrait and Event Photography</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background-image: url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/70e650a8-4b2a-4dad-8190-9cd0a99cab80.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .portfolio-img {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .portfolio-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .testimonials-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+        }
+        .testimonial-card {
+            scroll-snap-align: start;
+            flex: 0 0 300px;
+        }
+        #bookings-table {
+            display: none;
+        }
+        #bookings-table.show {
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6bb0b3a9-88e6-475a-920b-0f78523753a0.png" alt="Professional camera logo depicting a vintage DSLR camera with lens pointed towards the viewer" class="w-14 h-14">
+                <h1 class="text-3xl font-bold text-gray-800">Panwar Photography</h1>
+            </div>
+            <nav>
+                <ul class="flex space-x-8 text-lg">
+                    <li><a href="#about" class="hover:text-blue-600 transition">About</a></li>
+                    <li><a href="#services" class="hover:text-blue-600 transition">Services</a></li>
+                    <li><a href="#portfolio" class="hover:text-blue-600 transition">Portfolio</a></li>
+                    <li><a href="#booking" class="hover:text-blue-600 transition">Book a Session</a></li>
+                    <li><a href="#contact" class="hover:text-blue-600 transition">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg text-white py-24 relative">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-5xl md:text-7xl font-bold mb-6 animate-pulse">Capture Life's Beautiful Moments</h2>
+            <p class="text-xl md:text-2xl mb-10 font-light max-w-3xl mx-auto">Professional photography by Harsh Panwar and Priyanshu Panwar, capturing unforgettable memories for weddings, portraits, events, and more.</p>
+            <a href="#booking" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-10 py-4 rounded-full text-xl font-semibold transition shadow-lg">Book Your Session</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12">Meet the Team</h2>
+            <div class="flex flex-col lg:flex-row items-center lg:space-x-12 space-y-8 lg:space-y-0">
+                <div class="lg:w-1/2">
+                    <p class="text-xl mb-6 leading-relaxed">Panwar Photography is founded by brothers Harsh Panwar and Priyanshu, passionate photographers with a combined experience of over 5 years in professional photography. Our journey began with a shared love for storytelling through lens, capturing the essence of emotions and beauty in every frame.</p>
+                    <p class="text-lg mb-6">We specialize in a wide range of photography styles, from timeless wedding portraits to dynamic event coverage and intimate family shoots. Our professional approach, attention to detail, and artistic vision ensure that each photograph tells a unique story.</p>
+                </div>
+                <div class="lg:w-1/2">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1b6773ef-d986-451c-add6-6f5e7ff9729d.png" alt="Experienced photographer adjusting camera settings in a scenic outdoor landscape with foggy mountains in the background" class="w-full h-80 object-cover rounded-2xl shadow-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16">Our Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-xl transition">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b211d3b7-fc72-490e-9264-edd66b12c507.png" alt="Symbol of wedding photography with gold rings intertwined on a white surface against a blurred background" class="w-20 h-20 mx-auto mb-6">
+                    <h3 class="text-2xl font-semibold mb-4">Wedding Photography</h3>
+                    <p class="text-gray-600">Capturing the love and joy of your special day with elegant and candid shots.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-xl transition">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b78aefff-8e3c-4b76-86c5-f85db1b9529c.png" alt="Professional portrait camera setup with lights and backdrop" class="w-20 h-20 mx-auto mb-6">
+                    <h3 class="text-2xl font-semibold mb-4">Portrait Sessions</h3>
+                    <p class="text-gray-600">Creating stunning individual and family portraits that reflect your unique personality.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg text-center hover:shadow-xl transition">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/35bf5eb7-959e-4037-a8b2-0a54a472b15c.png" alt="Event photography badge or icon with countdown timer style" class="w-20 h-20 mx-auto mb-6">
+                    <h3 class="text-2xl font-semibold mb-4">Event Coverage</h3>
+                    <p class="text-gray-600">Documenting corporate events, parties, and celebrations with professional coverage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16">Our Work</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="portfolio-img cursor-pointer">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/19e663e8-cac2-42ff-93cc-c057b8bc7b93.png" alt="Romantic wedding couple exchanging vows on a grassy field with soft sunlight filtering through trees and floral arrangements around them" class="w-full h-64 object-cover rounded-2xl" onclick="openLightbox(this.src)">
+                </div>
+                <div class="portfolio-img cursor-pointer">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/486caaa9-d495-4fb3-9fab-09d0248ba2d6.png" alt="Elegant portrait of a young woman in a studio setting with dramatic lighting on her face and soft background blur" class="w-full h-64 object-cover rounded-2xl" onclick="openLightbox(this.src)">
+                </div>
+                <div class="portfolio-img cursor-pointer">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f749ba0e-6448-4090-8fd0-acf6532acd14.png" alt="Vibrant corporate event scene with people networking at a conference table with projected slides and coffee cups scattered around" class="w-full h-64 object-cover rounded-2xl" onclick="openLightbox(this.src)">
+                </div>
+                <div class="portfolio-img cursor-pointer">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/921f8d16-0831-4c6c-93bf-58c1d63636cb.png" alt="Heartwarming family portrait in a park with parents and two children posing naturally with autumn leaves falling around them" class="w-full h-64 object-cover rounded-2xl" onclick="openLightbox(this.src)">
+                </div>
+                <div class="portfolio-img cursor-pointer">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7f602639-10b7-4bca-9ed8-de4d7eab69c7.png" alt="Wide-angle shot of a serene lake at sunrise with mountains reflecting in the water and mist rising from the surface" class="w-full h-64 object-cover rounded-2xl" onclick="openLightbox(this.src)">
+                </div>
+                <div class="portfolio-img cursor-pointer">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/276c740f-64d9-4b29-977d-1efe06aa5197.png" alt="Dynamic fashion model on a city street at dusk wearing flowing dress with neon lights blurring in the background" class="w-full h-64 object-cover rounded-2xl" onclick="openLightbox(this.src)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16">What Our Clients Say</h2>
+            <div class="testimonials-slider space-x-8">
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg">
+                    <p class="text-lg italic mb-6">"Harsh and Priyanshu captured our wedding day perfectly. Their work is truly unforgettable!"</p>
+                    <p class="font-semibold">- Sarah & John</p>
+                </div>
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg">
+                    <p class="text-lg italic mb-6">"Exceptional portraits! Their attention to detail and professionalism is outstanding."</p>
+                    <p class="font-semibold">- Emily Rose</p>
+                </div>
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg">
+                    <p class="text-lg italic mb-6">"They made our corporate event memorable with their dynamic shots. Highly recommended!"</p>
+                    <p class="font-semibold">- TechCorp Inc.</p>
+                </div>
+                <div class="testimonial-card bg-white p-8 rounded-2xl shadow-lg">
+                    <p class="text-lg italic mb-6">"Beautiful family portraits that capture the essence of our bond. Thank you, Panwar Photography!"</p>
+                    <p class="font-semibold">- The Thompson Family</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Booking Section -->
+<section id="booking" class="py-20 bg-white">
+  <div class="container mx-auto px-4 max-w-2xl">
+    <h2 class="text-4xl font-bold text-center mb-12">Book Your Photography Session</h2>
+    <form id="bookingForm" class="space-y-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label for="name" class="block text-lg font-medium text-gray-700 mb-2">Full Name</label>
+          <input type="text" id="name" name="name" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl">
+        </div>
+        <div>
+          <label for="email" class="block text-lg font-medium text-gray-700 mb-2">Email</label>
+          <input type="email" id="email" name="email" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl">
+        </div>
+      </div>
+      <div>
+        <label for="phone" class="block text-lg font-medium text-gray-700 mb-2">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl">
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label for="date" class="block text-lg font-medium text-gray-700 mb-2">Preferred Date</label>
+          <input type="date" id="date" name="date" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl">
+        </div>
+        <div>
+          <label for="shootType" class="block text-lg font-medium text-gray-700 mb-2">Shoot Type</label>
+          <select id="shootType" name="shootType" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl">
+            <option value="">Select Option</option>
+            <option value="wedding">Wedding</option>
+            <option value="portrait">Portrait</option>
+            <option value="event">Event</option>
+            <option value="corporate">Corporate</option>
+            <option value="family">Family</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label for="message" class="block text-lg font-medium text-gray-700 mb-2">Additional Details</label>
+        <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl"></textarea>
+      </div>
+      <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold py-4 px-8 rounded-xl">
+        Submit Booking
+      </button>
+    </form>
+
+    <div id="successMessage" class="mt-8 p-6 bg-green-100 text-green-800 rounded-xl hidden text-center">
+      Your booking has been submitted successfully! We will contact you within 24 hours.
+    </div>
+  </div>
+</section>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function(){
+    emailjs.init("MC1IPBugAvmOW6caO"); // आपकी public key
+  })();
+
+  document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const params = {
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      phone: document.getElementById('phone').value,
+      date: document.getElementById('date').value,
+      shootType: document.getElementById('shootType').value,
+      message: document.getElementById('message').value
+    };
+
+    emailjs.send("service_uenfi6u", "template_0nfdg0a", params)
+    .then(function(response) {
+      document.getElementById('successMessage').style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('successMessage').style.display = 'none';
+      }, 5000);
+      e.target.reset();
+    }, function(error) {
+      alert("Error: " + JSON.stringify(error));
+    });
+  });
+</script>
+
+
+    <!-- Booking Section -->
+   <!-- <section id="booking" class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-2xl">
+            <h2 class="text-4xl font-bold text-center mb-12">Book Your Photography Session</h2>
+            <form id="bookingForm" class="space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="name" class="block text-lg font-medium text-gray-700 mb-2">Full Name</label>
+                        <input type="text" id="name" name="name" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-lg font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                </div>
+                <div>
+                    <label for="phone" class="block text-lg font-medium text-gray-700 mb-2">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="date" class="block text-lg font-medium text-gray-700 mb-2">Preferred Date</label>
+                        <input type="date" id="date" name="date" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label for="shootType" class="block text-lg font-medium text-gray-700 mb-2">Shoot Type</label>
+                        <select id="shootType" name="shootType" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Select Option</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="portrait">Portrait</option>
+                            <option value="event">Event</option>
+                            <option value="corporate">Corporate</option>
+                            <option value="family">Family</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="message" class="block text-lg font-medium text-gray-700 mb-2">Additional Details</label>
+                    <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-4 px-8 rounded-xl transition text-lg shadow-lg">Submit Booking</button>
+            </form>
+            <div id="successMessage" class="mt-8 p-6 bg-green-100 text-green-800 rounded-xl hidden text-center">
+                Your booking has been submitted successfully! We will contact you within 24 hours.
+            </div>
+            <button id="viewBookings" class="mt-8 w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-xl transition">View My Bookings (Demo Backend)</button>
+            <div id="bookings-table" class="mt-8 bg-white p-6 rounded-xl shadow-lg">
+                <h3 class="text-2xl font-bold mb-6">Your Bookings</h3>
+                <table class="w-full table-auto border-collapse border border-gray-400 text-center">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="border border-gray-400 px-6 py-4">Name</th>
+                            <th class="border border-gray-400 px-6 py-4">Email</th>
+                            <th class="border border-gray-400 px-6 py-4">Date</th>
+                            <th class="border border-gray-400 px-6 py-4">Shoot Type</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsList"></tbody>
+                </table>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-12">Get in Touch</h2>
+            <div class="flex flex-col md:flex-row justify-center space-y-6 md:space-y-0 md:space-x-12">
+                <div>
+                    <p class="text-xl mb-4">Email: contact@panwarphotography.com</p>
+                    <p class="text-xl mb-4">Phone: +917300813288 , +917599472458</p>
+                    <p class="text-xl">Studio Location: Jasar Sultan Nagar (Panwar Studio) , Meerut City, 250344</p>
+                </div>
+                <div>
+                    <p class="text-lg">Follow us for updates and behind-the-scenes content:</p>
+                    <div class="flex justify-center space-x-6 mt-4">
+                        <a href="https://instagram.com/thakur_priyanshu_panwar" target="_blank" class="text-gray-600 hover:text-blue-600 transition text-xl font-bold">Instagram</a>
+                        <a href="https://facebook.com/" target="_blank" class="text-gray-600 hover:text-blue-600 transition text-xl font-bold">Facebook</a>
+                        <a href="https://Youtube.com" target="_blank" class="text-gray-600 hover:text-blue-600 transition text-xl font-bold">Youtube</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-lg">© 2023 Panwar Photography by Harsh and Priyanshu. All rights reserved.</p>
+            <p class="text-sm mt-3">Crafting memories, one click at a time.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <img id="lightboxImg" src="">
+    </div>
+
+    <!-- JavaScript for Interactivity and Mock Backend -->
+    <script>
+        // Lightbox functionality
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+
+        // Booking form submission (mock backend using localStorage)
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const date = document.getElementById('date').value;
+            const shootType = document.getElementById('shootType').value;
+
+            // Save to localStorage (acting as mock backend)
+            const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+            const newBooking = { name, email, date, shootType };
+            bookings.push(newBooking);
+            localStorage.setItem('bookings', JSON.stringify(bookings));
+
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+
+            // Clear form
+            e.target.reset();
+        });
+
+        // View bookings (demo backend retrieval)
+        document.getElementById('viewBookings').addEventListener('click', function() {
+            const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+            const tbody = document.getElementById('bookingsList');
+            tbody.innerHTML = '';
+            if (bookings.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="border border-gray-400 px-6 py-4 font-medium">No bookings yet.</td></tr>';
+            } else {
+                bookings.forEach(booking => {
+                    const row = `<tr class="bg-gray-50">
+                        <td class="border border-gray-400 px-6 py-4">${booking.name}</td>
+                        <td class="border border-gray-400 px-6 py-4">${booking.email}</td>
+                        <td class="border border-gray-400 px-6 py-4">${booking.date}</td>
+                        <td class="border border-gray-400 px-6 py-4">${booking.shootType}</td>
+                    </tr>`;
+                    tbody.innerHTML += row;
+                });
+            }
+            document.getElementById('bookings-table').classList.toggle('show');
+        });
+    </script>
+    <!-- WhatsApp Floating Button -->
+<a href="https://wa.me/917300813288" target="_blank" aria-label="Chat on WhatsApp" 
+   style="position: fixed; bottom: 20px; right: 20px; background-color: #25D366; border-radius: 50%; width: 60px; height: 60px; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 8px rgba(0,0,0,0.3); z-index: 1000; text-decoration: none;">
+  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="white">
+    <path d="M20.52 3.48A11.91 11.91 0 0012 0C5.37 0 0 5.37 0 12a11.9 11.9 0 001.64 6L0 24l6-1.64A11.91 11.91 0 0012 24c6.63 0 12-5.37 12-12 0-3.2-1.25-6.2-3.48-8.52zm-8.52 17.04a9.6 9.6 0 01-5.18-1.5l-.37-.22-3.08.84.82-3.01-.24-.38a9.6 9.6 0 1110.05 4.27zm5.5-6.3c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15s-.78.97-.96 1.17c-.18.2-.36.22-.66.07a7.1 7.1 0 01-2.1-1.3 7.8 7.8 0 01-1.45-1.8c-.15-.3 0-.46.13-.61.13-.13.3-.36.45-.54.15-.18.2-.3.3-.5.1-.2 0-.37-.05-.52-.05-.15-.68-1.64-.93-2.25-.24-.6-.48-.52-.68-.53-.18 0-.4 0-.62 0s-.52.07-.8.37a3.4 3.4 0 00-1.25 1.22 5.3 5.3 0 00-1.1 2.6c0 .45.3.9.43 1.02.13.13.75 1.15 1.8 1.8 1.05.65 1.92.87 2.3.99.38.12.6.1.82-.06.22-.15.68-.8.85-1.08.18-.28.37-.23.62-.14.25.1 1.57.74 1.84.87.28.13.47.2.54.32.07.12.07.7-.15 1.05-.22.35-.98 1.5-2.2 2.1z"/>
+  </svg>
+</a>
+
+
+
+</body>
+</html>
+</content>
+</create_file>
